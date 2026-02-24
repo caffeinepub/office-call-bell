@@ -1,0 +1,254 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-role-based-authentication-system-using-internet-identity-that-supports-two-roles-admin-and-employee-users-should-be-able-to-log-in-with-email-google-apple-or-microsoft-accounts",
+      "featureTitle": "Create a role-based authentication system using Internet Identity that supports two roles: Admin and Employee. Users should be able to log in with email, Google, Apple, or Microsoft accounts.",
+      "files": [
+        "frontend/src/components/AccessDeniedScreen.tsx",
+        "frontend/src/components/LoginButton.tsx",
+        "frontend/src/components/ProfileSetupModal.tsx",
+        "frontend/src/hooks/useGetCallerUserProfile.ts",
+        "frontend/src/hooks/useUserRole.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-an-admin-dashboard-that-displays-a-list-of-all-employees-with-their-name-email-department-and-online-offline-status-indicator-include-search-functionality-and-department-filter",
+      "featureTitle": "Create an Admin dashboard that displays a list of all employees with their name, email, department, and online/offline status indicator. Include search functionality and department filter.",
+      "files": [
+        "frontend/src/components/EmployeeCard.tsx",
+        "frontend/src/components/SearchAndFilterBar.tsx",
+        "frontend/src/hooks/useEmployees.ts",
+        "frontend/src/pages/AdminDashboard.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-employee-management-functionality-for-admin-to-add-new-employees-with-name-email-and-department-fields-include-ability-to-edit-existing-employee-information",
+      "featureTitle": "Implement employee management functionality for Admin to add new employees with name, email, and department fields. Include ability to edit existing employee information.",
+      "files": [
+        "frontend/src/components/AddEmployeeModal.tsx",
+        "frontend/src/components/EditEmployeeModal.tsx",
+        "frontend/src/pages/AdminDashboard.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-individual-call-feature-where-admin-can-call-any-employee-by-tapping-a-call-button-next-to-their-name-in-the-employee-list",
+      "featureTitle": "Create individual call feature where Admin can call any employee by tapping a 'Call' button next to their name in the employee list.",
+      "files": [
+        "frontend/src/components/EmployeeCard.tsx",
+        "frontend/src/hooks/useInitiateCall.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-group-call-feature-that-allows-admin-to-select-multiple-employees-and-call-them-all-simultaneously-with-a-single-action",
+      "featureTitle": "Implement group call feature that allows Admin to select multiple employees and call them all simultaneously with a single action.",
+      "files": [
+        "frontend/src/components/EmployeeCard.tsx",
+        "frontend/src/pages/AdminDashboard.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-full-screen-incoming-call-alert-interface-for-employees-that-displays-when-they-receive-a-call-from-admin-the-alert-must-include-a-red-flashing-screen-animation-loud-continuous-bell-sound-admin-is-calling-you-message-timestamp-and-an-acknowledge-button",
+      "featureTitle": "Create a full-screen incoming call alert interface for employees that displays when they receive a call from Admin. The alert must include a red flashing screen animation, loud continuous bell sound, 'Admin is calling you' message, timestamp, and an acknowledge button.",
+      "files": [
+        "frontend/src/components/IncomingCallAlert.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-polling-system-that-checks-for-new-incoming-calls-every-3-seconds-when-the-employee-app-is-open-update-online-offline-status-based-on-active-polling-connections",
+      "featureTitle": "Implement a polling system that checks for new incoming calls every 3 seconds when the employee app is open. Update online/offline status based on active polling connections.",
+      "files": [
+        "frontend/src/hooks/useCallPolling.ts",
+        "frontend/src/pages/EmployeeDashboard.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-call-history-page-for-admin-showing-all-calls-made-with-employee-name-timestamp-and-acknowledgment-status-acknowledged-or-missed-include-filtering-and-sorting-options",
+      "featureTitle": "Create a call history page for Admin showing all calls made with employee name, timestamp, and acknowledgment status (Acknowledged or Missed). Include filtering and sorting options.",
+      "files": [
+        "frontend/src/components/CallHistoryFilters.tsx",
+        "frontend/src/components/CallHistoryTable.tsx",
+        "frontend/src/pages/AdminCallHistory.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-call-history-view-for-employees-showing-all-incoming-calls-they-received-including-timestamp-and-whether-they-acknowledged-or-missed-each-call",
+      "featureTitle": "Create a call history view for employees showing all incoming calls they received, including timestamp and whether they acknowledged or missed each call.",
+      "files": [
+        "frontend/src/components/EmployeeCallHistoryList.tsx",
+        "frontend/src/pages/EmployeeDashboard.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-call-acknowledgment-functionality-that-records-when-an-employee-acknowledges-a-call-stops-the-alert-sound-and-animation-and-updates-the-call-status-in-the-database",
+      "featureTitle": "Implement call acknowledgment functionality that records when an employee acknowledges a call, stops the alert sound and animation, and updates the call status in the database.",
+      "files": [
+        "frontend/src/components/IncomingCallAlert.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-design-a-mobile-responsive-ui-optimized-for-phone-browsers-with-clean-professional-styling-implement-dark-and-light-mode-themes-with-a-toggle-switch",
+      "featureTitle": "Design a mobile-responsive UI optimized for phone browsers with clean, professional styling. Implement dark and light mode themes with a toggle switch.",
+      "files": [
+        "frontend/src/components/ThemeToggle.tsx",
+        "frontend/src/contexts/ThemeContext.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-cohesive-visual-design-system-with-a-professional-corporate-aesthetic-use-warm-professional-colors-avoid-blue-and-purple-clear-typography-and-consistent-spacing-the-design-should-feel-modern-and-trustworthy-for-an-office-environment",
+      "featureTitle": "Create a cohesive visual design system with a professional corporate aesthetic. Use warm, professional colors (avoid blue and purple), clear typography, and consistent spacing. The design should feel modern and trustworthy for an office environment.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Layout.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-13"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

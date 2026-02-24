@@ -1,0 +1,219 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Office Call Bell web application - a mobile-responsive internal office communication system where admins can call employees individually or in groups. Employees receive visual/audio alerts when called and can acknowledge calls. Features role-based access (Admin/Employee), employee management, call history, and Internet Identity authentication.",
+  "architectural_notes": [
+    "Web-based application using React frontend with Motoko backend on Internet Computer",
+    "Internet Identity for authentication (supports email, Google, Apple, Microsoft)",
+    "Polling mechanism checks for incoming calls every 3 seconds (no WebSockets/push notifications)",
+    "Role-based access system with Admin and Employee user types",
+    "Progressive Web App (PWA) approach - can be added to phone home screen",
+    "Employees must keep browser tab open to receive calls in real-time",
+    "Mobile-first responsive design optimized for phone browsers",
+    "Clean, professional corporate UI with dark/light mode support"
+  ],
+  "known_issues": [
+    "Real-time notifications only work when browser tab is open (no background service)",
+    "Polling introduces 3-5 second delay for call notifications",
+    "No native mobile app or App Store/Play Store distribution",
+    "No push notifications when app is closed",
+    "Mobile number authentication not available (SMS services not supported)"
+  ],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Office bell icon in red, simple line art style for the app logo (office-bell-icon.dim_256x256.png)\n- Professional abstract office background with warm tones, subtle geometric patterns (office-background.dim_1920x1080.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-role-based-authentication-system-using-internet-identity-that-supports-two-roles-admin-and-employee-users-should-be-able-to-log-in-with-email-google-apple-or-microsoft-accounts",
+      "title": "Create a role-based authentication system using Internet Identity that supports two roles: Admin and Employee. Users should be able to log in with email, Google, Apple, or Microsoft accounts.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-an-admin-dashboard-that-displays-a-list-of-all-employees-with-their-name-email-department-and-online-offline-status-indicator-include-search-functionality-and-department-filter",
+      "title": "Create an Admin dashboard that displays a list of all employees with their name, email, department, and online/offline status indicator. Include search functionality and department filter.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-employee-management-functionality-for-admin-to-add-new-employees-with-name-email-and-department-fields-include-ability-to-edit-existing-employee-information",
+      "title": "Implement employee management functionality for Admin to add new employees with name, email, and department fields. Include ability to edit existing employee information.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-individual-call-feature-where-admin-can-call-any-employee-by-tapping-a-call-button-next-to-their-name-in-the-employee-list",
+      "title": "Create individual call feature where Admin can call any employee by tapping a 'Call' button next to their name in the employee list.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-group-call-feature-that-allows-admin-to-select-multiple-employees-and-call-them-all-simultaneously-with-a-single-action",
+      "title": "Implement group call feature that allows Admin to select multiple employees and call them all simultaneously with a single action.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-full-screen-incoming-call-alert-interface-for-employees-that-displays-when-they-receive-a-call-from-admin-the-alert-must-include-a-red-flashing-screen-animation-loud-continuous-bell-sound-admin-is-calling-you-message-timestamp-and-an-acknowledge-button",
+      "title": "Create a full-screen incoming call alert interface for employees that displays when they receive a call from Admin. The alert must include a red flashing screen animation, loud continuous bell sound, 'Admin is calling you' message, timestamp, and an acknowledge button.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-polling-system-that-checks-for-new-incoming-calls-every-3-seconds-when-the-employee-app-is-open-update-online-offline-status-based-on-active-polling-connections",
+      "title": "Implement a polling system that checks for new incoming calls every 3 seconds when the employee app is open. Update online/offline status based on active polling connections.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-call-history-page-for-admin-showing-all-calls-made-with-employee-name-timestamp-and-acknowledgment-status-acknowledged-or-missed-include-filtering-and-sorting-options",
+      "title": "Create a call history page for Admin showing all calls made with employee name, timestamp, and acknowledgment status (Acknowledged or Missed). Include filtering and sorting options.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-call-history-view-for-employees-showing-all-incoming-calls-they-received-including-timestamp-and-whether-they-acknowledged-or-missed-each-call",
+      "title": "Create a call history view for employees showing all incoming calls they received, including timestamp and whether they acknowledged or missed each call.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-call-acknowledgment-functionality-that-records-when-an-employee-acknowledges-a-call-stops-the-alert-sound-and-animation-and-updates-the-call-status-in-the-database",
+      "title": "Implement call acknowledgment functionality that records when an employee acknowledges a call, stops the alert sound and animation, and updates the call status in the database.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-design-a-mobile-responsive-ui-optimized-for-phone-browsers-with-clean-professional-styling-implement-dark-and-light-mode-themes-with-a-toggle-switch",
+      "title": "Design a mobile-responsive UI optimized for phone browsers with clean, professional styling. Implement dark and light mode themes with a toggle switch.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-cohesive-visual-design-system-with-a-professional-corporate-aesthetic-use-warm-professional-colors-avoid-blue-and-purple-clear-typography-and-consistent-spacing-the-design-should-feel-modern-and-trustworthy-for-an-office-environment",
+      "title": "Create a cohesive visual design system with a professional corporate aesthetic. Use warm, professional colors (avoid blue and purple), clear typography, and consistent spacing. The design should feel modern and trustworthy for an office environment.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Admin dashboard with employee management (add/edit employees with name, email, department)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Employee list display with online/offline status indicator",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Individual employee call feature with one-tap call button",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Group call feature to call multiple employees simultaneously",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Call history tracking with timestamps and acknowledgment status",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Search and filter employees by department",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Employee login via Internet Identity (email, Google, Apple, Microsoft)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Full-screen red flashing alert for incoming calls with loud bell sound",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Call acknowledgment feature with timestamp display",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Employee call history view showing all incoming and missed calls",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Mobile-responsive design optimized for phone browsers",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "Polling system for real-time call notifications (3-5 second intervals)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-13",
+      "summary": "Role-based access control (Admin vs Employee roles)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-14",
+      "summary": "Dark/light mode UI theme support",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-26",
+      "summary": "Implement a backend data model to store employees (name, email, department, status), calls (caller, recipient, timestamp, status), and user roles (admin/employee mapping).",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "status": "pending"
+    }
+  ],
+  "projectName": "Office Call Bell",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

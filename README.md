@@ -1,2 +1,3 @@
-# office-call-bell
-Exported from Caffeine project: Office Call Bell
+## Office Call Bell
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

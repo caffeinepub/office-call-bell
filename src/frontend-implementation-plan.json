@@ -1,0 +1,336 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Office Call Bell - Frontend Implementation for Role-Based Call System with Employee Alerts",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Implement Internet Identity authentication with role-based access control UI for Admin and Employee roles",
+      "acceptanceCriteria": [
+        "Users can log in via Internet Identity with email or social providers",
+        "System distinguishes between Admin and Employee roles",
+        "Role-based access control prevents employees from accessing admin features",
+        "Authentication state persists across sessions"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/LoginButton.tsx",
+          "operation": "create",
+          "description": "Create login/logout button component using the authorization component's Internet Identity integration. Use useInternetIdentity hook for authentication flow. Handle login/logout with proper query cache clearing on logout. Verify the authorization component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/ProfileSetupModal.tsx",
+          "operation": "create",
+          "description": "Create modal component for first-time user profile setup. Use the authorization component's getCallerUserProfile and saveCallerUserProfile methods. Collect name, email, and department. Implement proper loading states to prevent modal flash as per authorization component guidelines. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useGetCallerUserProfile.ts",
+          "operation": "create",
+          "description": "Create custom hook to fetch current user profile using the authorization component's getCallerUserProfile method. Implement proper actor dependency handling and loading states to prevent profile setup modal flash. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useUserRole.ts",
+          "operation": "create",
+          "description": "Create hook to fetch and cache current user's role using the authorization component's getCallerUserRole backend method. Return role state and loading indicators for role-based UI rendering."
+        },
+        {
+          "path": "frontend/src/components/AccessDeniedScreen.tsx",
+          "operation": "create",
+          "description": "Create access denied screen component for unauthorized users attempting to access admin-only features. Display clear messaging and option to logout. Use the authorization component's access control patterns."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Create Admin dashboard with employee list, search, and department filter",
+      "acceptanceCriteria": [
+        "Dashboard shows all employees in a list or grid view",
+        "Each employee displays name, email, department, and online/offline status",
+        "Search bar filters employees by name or email",
+        "Department dropdown filters employees by department",
+        "UI is mobile-responsive and works well on phone screens"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/AdminDashboard.tsx",
+          "operation": "create",
+          "description": "Create admin dashboard page that fetches all employee states using getAllEmployeeStates backend method. Display employee list with name, email, department, and online/offline status indicator. Implement search functionality using searchEmployees backend method and department filter using fetchEmployeesByDepartment backend method. Guard with admin role check using useUserRole hook. Include mobile-responsive grid/list layout."
+        },
+        {
+          "path": "frontend/src/components/EmployeeCard.tsx",
+          "operation": "create",
+          "description": "Create employee card component displaying employee name, email, department, and online/offline status with visual indicator (green dot for online, gray for offline). Include Call button for individual calling (REQ-4). Make touch-friendly for mobile with adequate padding and sizing."
+        },
+        {
+          "path": "frontend/src/components/SearchAndFilterBar.tsx",
+          "operation": "create",
+          "description": "Create search and filter bar component with search input for name/email filtering and department dropdown. Handle state for search term and selected department. Trigger appropriate backend queries when filters change."
+        },
+        {
+          "path": "frontend/src/hooks/useEmployees.ts",
+          "operation": "create",
+          "description": "Create hook to manage employee fetching with search and filter capabilities. Use getAllEmployeeStates, searchEmployees, and fetchEmployeesByDepartment backend methods. Handle loading and error states."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Implement employee management UI for adding and editing employees",
+      "acceptanceCriteria": [
+        "Admin can add new employees with name, email, and department",
+        "Admin can edit existing employee details",
+        "Form validation ensures all required fields are filled",
+        "Changes persist in the backend"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/AddEmployeeModal.tsx",
+          "operation": "create",
+          "description": "Create modal component for adding new employees. Include form fields for employee principal (Principal input), name, email, and department. Implement form validation for required fields. Call addEmployee backend method on submission. Show success/error feedback."
+        },
+        {
+          "path": "frontend/src/components/EditEmployeeModal.tsx",
+          "operation": "create",
+          "description": "Create modal component for editing existing employee information. Pre-populate form with current employee data. Include fields for name, email, and department. Call updateEmployee backend method with employee principal and updated EmployeeInput. Show success/error feedback."
+        },
+        {
+          "path": "frontend/src/pages/AdminDashboard.tsx",
+          "operation": "modify",
+          "description": "Add buttons to open AddEmployeeModal and wire edit functionality to EmployeeCard components to open EditEmployeeModal with selected employee data. Ensure modals integrate smoothly with existing dashboard layout."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Implement individual employee call functionality with Call button",
+      "acceptanceCriteria": [
+        "Each employee in the list has a clearly visible 'Call' button",
+        "Clicking the button initiates a call to that specific employee",
+        "Call is recorded in the system with timestamp",
+        "Admin receives confirmation that call was sent"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/EmployeeCard.tsx",
+          "operation": "modify",
+          "description": "Add Call button to employee card that calls initiateIndividualCall backend method with employee principal. Show loading state during call initiation and success/error toast notification after completion."
+        },
+        {
+          "path": "frontend/src/hooks/useInitiateCall.ts",
+          "operation": "create",
+          "description": "Create hook to handle individual and group call initiation. Use initiateIndividualCall and initiateGroupCall backend methods. Return mutation functions and loading/error states for UI feedback."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Implement group call functionality for calling multiple employees simultaneously",
+      "acceptanceCriteria": [
+        "Admin can select multiple employees using checkboxes or multi-select",
+        "A 'Call Group' or 'Call Selected' button is available",
+        "All selected employees receive the call simultaneously",
+        "Group call is recorded in call history"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/AdminDashboard.tsx",
+          "operation": "modify",
+          "description": "Add multi-select functionality to employee list using checkboxes on each EmployeeCard. Add 'Call Selected' button that appears when one or more employees are selected. Call initiateGroupCall backend method with array of selected employee principals. Show count of selected employees and clear selection after successful call."
+        },
+        {
+          "path": "frontend/src/components/EmployeeCard.tsx",
+          "operation": "modify",
+          "description": "Add checkbox for multi-select mode in group calling. Make checkbox visible and properly styled for mobile touch interaction."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Create full-screen incoming call alert interface with red flashing animation, bell sound, and acknowledge button",
+      "acceptanceCriteria": [
+        "Full-screen overlay appears when call is received",
+        "Red flashing animation plays continuously until acknowledged",
+        "Loud bell sound plays continuously until acknowledged",
+        "Display shows 'Admin is calling you' message",
+        "Timestamp shows when the call was initiated",
+        "Large, prominent 'Acknowledge' button to accept the call",
+        "Alert disappears after acknowledgment"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/IncomingCallAlert.tsx",
+          "operation": "create",
+          "description": "Create full-screen overlay component that displays when incoming call is detected. Implement red flashing animation using CSS keyframes. Play continuous bell sound from audio element with loop attribute. Display 'Admin is calling you' message with call timestamp. Include large, touch-friendly 'Acknowledge' button that calls acknowledgeCall backend method with call ID and closes the alert."
+        },
+        {
+          "path": "frontend/public/assets/bell-sound.mp3",
+          "operation": "create",
+          "description": "Add loud bell sound audio file for incoming call alerts. Use public domain or royalty-free bell sound suitable for urgent notifications."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Implement 3-second polling system for incoming calls and online status updates",
+      "acceptanceCriteria": [
+        "Employee app polls backend every 3 seconds for new calls",
+        "Polling starts automatically when employee logs in",
+        "Employee status shows as 'online' when actively polling",
+        "Employee status shows as 'offline' when polling stops or app is closed",
+        "Incoming calls trigger the alert interface within 3 seconds"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useCallPolling.ts",
+          "operation": "create",
+          "description": "Create hook that polls checkIncomingCalls backend method every 3 seconds using setInterval. Call poll backend method to update online status. Start polling on mount when user is authenticated as employee. Stop polling on unmount. Return current incoming call state. Clear interval when call is acknowledged."
+        },
+        {
+          "path": "frontend/src/pages/EmployeeDashboard.tsx",
+          "operation": "create",
+          "description": "Create employee dashboard page that uses useCallPolling hook. Display IncomingCallAlert component when incoming call is detected. Show employee's own call history. Guard with employee role check (non-admin users)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Create admin call history page with filtering and sorting",
+      "acceptanceCriteria": [
+        "Admin can view complete call history",
+        "Each entry shows employee name, call timestamp, and status",
+        "Status clearly indicates 'Acknowledged' or 'Missed'",
+        "History can be filtered by date range or employee",
+        "History can be sorted by timestamp or status"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/AdminCallHistory.tsx",
+          "operation": "create",
+          "description": "Create admin call history page using getAdminCallHistory backend method. Display calls with recipient name (resolve using getUserProfile), timestamp, and acknowledgment status. Implement client-side filtering by date range and recipient. Use sortCallsByTimestampAsc and sortCallsByTimestampDesc backend methods for sorting. Guard with admin role check."
+        },
+        {
+          "path": "frontend/src/components/CallHistoryTable.tsx",
+          "operation": "create",
+          "description": "Create table component for displaying call history with columns for recipient, timestamp, call type (individual/group), and status. Make mobile-responsive with horizontal scroll or stacked layout. Include status badges with color coding (green for acknowledged, red for missed)."
+        },
+        {
+          "path": "frontend/src/components/CallHistoryFilters.tsx",
+          "operation": "create",
+          "description": "Create filter component with date range picker and employee dropdown for filtering call history. Include sort direction toggle for timestamp sorting."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Create employee call history view showing personal incoming calls",
+      "acceptanceCriteria": [
+        "Employee can view their personal call history",
+        "Each entry shows timestamp and acknowledgment status",
+        "Missed calls are clearly highlighted or marked",
+        "History is sorted with most recent calls first"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/EmployeeDashboard.tsx",
+          "operation": "modify",
+          "description": "Add call history section to employee dashboard using getEmployeeCallHistory backend method. Display calls with timestamp and status. Highlight missed calls with red badge or background. Sort with most recent first by default."
+        },
+        {
+          "path": "frontend/src/components/EmployeeCallHistoryList.tsx",
+          "operation": "create",
+          "description": "Create list component for employee's personal call history. Display each call with timestamp and status badge. Use different styling for acknowledged vs missed calls (e.g., green check vs red X icon)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Implement call acknowledgment functionality that stops alert and updates status",
+      "acceptanceCriteria": [
+        "Clicking acknowledge button stops the bell sound immediately",
+        "Red flashing animation stops immediately",
+        "Alert screen closes and returns to normal view",
+        "Call status updates to 'Acknowledged' in the database",
+        "Timestamp of acknowledgment is recorded"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/IncomingCallAlert.tsx",
+          "operation": "modify",
+          "description": "Wire acknowledge button to call acknowledgeCall backend method with current call ID. Stop audio playback immediately using audio element pause() method. Clear flashing animation by removing the call alert from DOM. Invalidate call history queries to refresh with updated acknowledgment status."
+        },
+        {
+          "path": "frontend/src/hooks/useAcknowledgeCall.ts",
+          "operation": "create",
+          "description": "Create mutation hook for acknowledging calls using acknowledgeCall backend method. Handle success callback to stop polling temporarily and refresh call history. Return mutation function and loading state."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Implement mobile-responsive UI with dark/light mode toggle",
+      "acceptanceCriteria": [
+        "All screens work well on mobile phone browsers (320px width and up)",
+        "Touch targets are appropriately sized for mobile interaction",
+        "Dark mode and light mode themes are available",
+        "User can toggle between dark and light mode",
+        "Theme preference persists across sessions",
+        "Professional, clean design suitable for corporate use"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ThemeToggle.tsx",
+          "operation": "create",
+          "description": "Create theme toggle button component that switches between dark and light modes. Use React context or state management to control theme. Persist theme preference to localStorage. Apply theme class to document root element."
+        },
+        {
+          "path": "frontend/src/contexts/ThemeContext.tsx",
+          "operation": "create",
+          "description": "Create theme context provider that manages dark/light mode state. Load initial theme from localStorage or system preference. Provide theme value and toggle function to component tree."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Add dark mode color scheme variables and responsive design utilities. Define mobile-first breakpoints. Ensure all interactive elements have minimum 44x44px touch targets for mobile. Add theme-specific CSS custom properties for colors that update based on dark/light mode class on root element."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Configure Tailwind with dark mode class strategy. Set mobile-first responsive breakpoints. Ensure touch target sizing utilities are available."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Implement cohesive visual design system with warm professional colors and corporate aesthetic",
+      "acceptanceCriteria": [
+        "Color palette uses warm, professional tones suitable for corporate use",
+        "Typography is clear and readable on mobile screens",
+        "Consistent spacing and layout patterns across all screens",
+        "Red alert screens have strong visual impact for urgent calls",
+        "Design conveys professionalism and reliability"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Define global design system with warm professional color palette (avoiding blue and purple). Include warm neutrals (browns, tans, beiges), accent colors (coral, amber, warm green), and red for urgent alerts. Set consistent typography scale with clear, readable fonts. Define spacing scale and consistent border radius values. Wire generated image from workspace file path frontend/public/assets/generated/office-background.dim_1920x1080.png as background option for appropriate sections."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme with custom warm color palette matching design system. Configure typography plugin for consistent font sizing and line heights. Set custom spacing scale and border radius values for professional appearance."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create layout component that applies consistent header, navigation, and spacing patterns across all pages. Include ThemeToggle component in header. Add navigation for admin (Dashboard, Call History) and employee (Dashboard) views. Wire generated image from workspace file path frontend/public/assets/generated/office-bell-icon.dim_256x256.png as app logo in header."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap application with ThemeContext provider and Layout component. Set up routing for AdminDashboard, AdminCallHistory, and EmployeeDashboard pages. Implement role-based route guarding using useUserRole hook. Show ProfileSetupModal when user is authenticated but has no profile. Redirect users to appropriate dashboard based on role after login and profile setup."
+        }
+      ]
+    }
+  ]
+}

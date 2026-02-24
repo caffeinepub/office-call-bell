@@ -1,0 +1,253 @@
+{
+  "kind": "build_request",
+  "title": "Build Office Call Bell web application with admin call system and employee alerts",
+  "projectName": "Office Call Bell",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a role-based authentication system using Internet Identity that supports two roles: Admin and Employee. Users should be able to log in with email, Google, Apple, or Microsoft accounts.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-final"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can log in via Internet Identity with email or social providers",
+        "System distinguishes between Admin and Employee roles",
+        "Role-based access control prevents employees from accessing admin features",
+        "Authentication state persists across sessions"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Create an Admin dashboard that displays a list of all employees with their name, email, department, and online/offline status indicator. Include search functionality and department filter.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-final"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Dashboard shows all employees in a list or grid view",
+        "Each employee displays name, email, department, and online/offline status",
+        "Search bar filters employees by name or email",
+        "Department dropdown filters employees by department",
+        "UI is mobile-responsive and works well on phone screens"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Implement employee management functionality for Admin to add new employees with name, email, and department fields. Include ability to edit existing employee information.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-final"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Admin can add new employees with name, email, and department",
+        "Admin can edit existing employee details",
+        "Form validation ensures all required fields are filled",
+        "Changes persist in the backend"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Create individual call feature where Admin can call any employee by tapping a 'Call' button next to their name in the employee list.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-final"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Each employee in the list has a clearly visible 'Call' button",
+        "Clicking the button initiates a call to that specific employee",
+        "Call is recorded in the system with timestamp",
+        "Admin receives confirmation that call was sent"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Implement group call feature that allows Admin to select multiple employees and call them all simultaneously with a single action.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-final"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Admin can select multiple employees using checkboxes or multi-select",
+        "A 'Call Group' or 'Call Selected' button is available",
+        "All selected employees receive the call simultaneously",
+        "Group call is recorded in call history"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Create a full-screen incoming call alert interface for employees that displays when they receive a call from Admin. The alert must include a red flashing screen animation, loud continuous bell sound, 'Admin is calling you' message, timestamp, and an acknowledge button.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-final"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Full-screen overlay appears when call is received",
+        "Red flashing animation plays continuously until acknowledged",
+        "Loud bell sound plays continuously until acknowledged",
+        "Display shows 'Admin is calling you' message",
+        "Timestamp shows when the call was initiated",
+        "Large, prominent 'Acknowledge' button to accept the call",
+        "Alert disappears after acknowledgment"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Implement a polling system that checks for new incoming calls every 3 seconds when the employee app is open. Update online/offline status based on active polling connections.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-final"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Employee app polls backend every 3 seconds for new calls",
+        "Polling starts automatically when employee logs in",
+        "Employee status shows as 'online' when actively polling",
+        "Employee status shows as 'offline' when polling stops or app is closed",
+        "Incoming calls trigger the alert interface within 3 seconds"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Create a call history page for Admin showing all calls made with employee name, timestamp, and acknowledgment status (Acknowledged or Missed). Include filtering and sorting options.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-final"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Admin can view complete call history",
+        "Each entry shows employee name, call timestamp, and status",
+        "Status clearly indicates 'Acknowledged' or 'Missed'",
+        "History can be filtered by date range or employee",
+        "History can be sorted by timestamp or status"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Create a call history view for employees showing all incoming calls they received, including timestamp and whether they acknowledged or missed each call.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-final"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Employee can view their personal call history",
+        "Each entry shows timestamp and acknowledgment status",
+        "Missed calls are clearly highlighted or marked",
+        "History is sorted with most recent calls first"
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Implement call acknowledgment functionality that records when an employee acknowledges a call, stops the alert sound and animation, and updates the call status in the database.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-final"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Clicking acknowledge button stops the bell sound immediately",
+        "Red flashing animation stops immediately",
+        "Alert screen closes and returns to normal view",
+        "Call status updates to 'Acknowledged' in the database",
+        "Timestamp of acknowledgment is recorded"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Design a mobile-responsive UI optimized for phone browsers with clean, professional styling. Implement dark and light mode themes with a toggle switch.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-final"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All screens work well on mobile phone browsers (320px width and up)",
+        "Touch targets are appropriately sized for mobile interaction",
+        "Dark mode and light mode themes are available",
+        "User can toggle between dark and light mode",
+        "Theme preference persists across sessions",
+        "Professional, clean design suitable for corporate use"
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Implement a backend data model to store employees (name, email, department, status), calls (caller, recipient, timestamp, status), and user roles (admin/employee mapping).",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-final"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Employee records persist with all required fields",
+        "Call records track all call events with complete metadata",
+        "User roles are securely stored and validated",
+        "Online/offline status is tracked and queryable",
+        "Data relationships are properly maintained"
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Create a cohesive visual design system with a professional corporate aesthetic. Use warm, professional colors (avoid blue and purple), clear typography, and consistent spacing. The design should feel modern and trustworthy for an office environment.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-final"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Color palette uses warm, professional tones suitable for corporate use",
+        "Typography is clear and readable on mobile screens",
+        "Consistent spacing and layout patterns across all screens",
+        "Red alert screens have strong visual impact for urgent calls",
+        "Design conveys professionalism and reliability"
+      ]
+    }
+  ],
+  "constraints": [
+    "Must use Internet Identity for authentication (no custom email/password or mobile number authentication)",
+    "Must use polling mechanism for call notifications (no WebSockets or real-time push)",
+    "Polling interval must be 3 seconds",
+    "Must not use any backend language other than Motoko",
+    "Must not use any frontend framework other than React with TypeScript",
+    "Must follow single-actor architecture in backend",
+    "Must not edit immutable frontend paths: useInternetIdentity hooks, useActor.ts, main.tsx, or ui components"
+  ],
+  "nonGoals": [
+    "Native mobile app development (React Native, Flutter)",
+    "Background services or push notifications when app is closed",
+    "Real-time WebSocket connections",
+    "SMS or mobile number authentication",
+    "App Store or Google Play Store deployment",
+    "Third-party notification services (Firebase, OneSignal)",
+    "Video or voice calling features",
+    "File sharing or messaging beyond call notifications"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Office bell icon in red, simple line art style for the app logo (office-bell-icon.dim_256x256.png)",
+      "Professional abstract office background with warm tones, subtle geometric patterns (office-background.dim_1920x1080.png)"
+    ],
+    "edits": []
+  }
+}
